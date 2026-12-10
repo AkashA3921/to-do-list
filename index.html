@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-wrapper">
+
+      <!-- Header -->
+      <header class="app-header">
+        <h1 class="app-title">&#10003; My Tasks</h1>
+        <p class="app-subtitle">Stay organised, stay productive.</p>
+      </header>
+
+      <!-- Progress Summary -->
+      <section class="progress-section" aria-label="Task progress summary">
+        <div class="stat-card" id="stat-total">
+          <span class="stat-number" id="total-count">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-card" id="stat-pending">
+          <span class="stat-number" id="pending-count">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+        <div class="stat-card" id="stat-completed">
+          <span class="stat-number" id="completed-count">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+        <div class="stat-card progress-bar-card">
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+          <span class="stat-label" id="progress-label">0% done</span>
+        </div>
+      </section>
+
+      <!-- Add Task Form -->
+      <section class="form-section" aria-label="Add a new task">
+        <h2 class="section-title">Add New Task</h2>
+        <form id="task-form" novalidate>
+          <div class="form-row">
+            <div class="form-group flex-2">
+              <label for="task-title">Task Title <span class="required">*</span></label>
+              <input type="text" id="task-title" placeholder="e.g. Review project proposal" maxlength="100" />
+              <span class="error-msg" id="title-error">Title is required.</span>
+            </div>
+            <div class="form-group flex-1">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority">
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+            <div class="form-group flex-1">
+              <label for="task-due">Due Date</label>
+              <input type="date" id="task-due" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="task-desc">Description</label>
+            <textarea id="task-desc" placeholder="Optional details about this task…" rows="2" maxlength="300"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="add-btn">&#43; Add Task</button>
+        </form>
+      </section>
+
+      <!-- Filter Bar -->
+      <section class="filter-section" aria-label="Filter tasks">
+        <div class="filter-group" role="group" aria-label="Filter buttons">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="pending">Pending</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+        <button class="btn btn-danger btn-sm" id="clear-completed-btn" title="Remove all completed tasks">
+          Clear Completed
+        </button>
+      </section>
+
+      <!-- Task List -->
+      <section class="tasks-section" aria-label="Task list">
+        <ul class="task-list" id="task-list" role="list"></ul>
+        <div class="empty-state" id="empty-state" hidden>
+          <p>&#128717; No tasks here yet. Add one above!</p>
+        </div>
+      </section>
+
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
